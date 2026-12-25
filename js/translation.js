@@ -1,81 +1,74 @@
-
-const transactionIdsElements = [
-    "welcome-text",
-    "welcome-text-details",
-    "btn-open-location",
-    "aitkine-video",
-    "span-scroll-down",
-    "about-title",
-    "about-details-1",
-    "about-details-2",
-    "about-details-3",
-    "into-village-title",
-    "about-country-title",
-    "about-country-detail-1",
-    "about-country-detail-2",
-    "origin-title",
-    "origin-details-1",
-    "village-location-title",
-    "village-details-1",
-    "travel-title",
-    "travel-description-1",
-    "gallery-title",
-    "weather-title",
-    "weather-details-1",
-    "weather-details-2",
-    "weather-details-3",
-    "weather-details-4",
-    "contact-title",
-    "contact-submit-button",
-    "footer-details-1",
-    "footer-details-2",
-    "footer-link-home",
-    "footer-link-about",
-    "footer-link-gallery",
-    "action-watch-video",
-    "header-link-home",
-    "header-link-about",
-    "header-link-gallery",
-    "header-link-weather",
-    "header-link-contact"
-];
+const siteLocales = { en: "en-US", fr: "fr-FR", ar: "ar-MA" };
+const translationAttributes = new Map([
+    ["languageSelect", "aria-label"],
+    ["f-name", "placeholder"],
+    ["f-email", "placeholder"],
+    ["f-message", "placeholder"],
+    ["back-to-top", "title"]
+]);
 
 const loadTranslations = async (lang) => {
-    const response = await fetch(`translations/${lang}.json`);
-    return await response.json();
-}
+    const response = await fetch(`translations/${lang}.json`, { cache: "no-cache" });
+    if (!response.ok) {
+        throw new Error(`Translation request failed (HTTP ${response.status})`);
+    }
+    return response.json();
+};
 
+const updateTravelDescription = (description) => {
+    const travelLinks = new Map([
+        ["{jbel-aklim}", document.getElementById("jbel-aklim")],
+        ["{agouliz}", document.getElementById("agouliz")]
+    ]);
+    document.getElementById("travel-description-1").replaceChildren(
+        ...description.split(/(\{jbel-aklim\}|\{agouliz\})/).map(part => travelLinks.get(part) ?? part)
+    );
+};
+
+const applyTranslations = (lang, translations) => {
+    const {
+        "travel-description-1": travelDescription,
+        "weather-conditions": conditions,
+        "weather-loading": loading,
+        "weather-unavailable": unavailable,
+        ...labels
+    } = translations;
+
+    for (const [id, text] of Object.entries(labels)) {
+        const key = CSS.escape(id);
+        const attribute = translationAttributes.get(id);
+        document.querySelectorAll(`#${key}, [data-translation="${key}"]`).forEach(element => {
+            if (attribute) {
+                element.setAttribute(attribute, text);
+            } else {
+                element.textContent = text;
+            }
+        });
+    }
+    updateTravelDescription(travelDescription);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.body.style.textAlign = lang === "ar" ? "right" : "left";
+    document.dispatchEvent(new CustomEvent("site-language-change", {
+        detail: { conditions, loading, unavailable }
+    }));
+};
 
 const changeLanguage = async (lang) => {
-    const cachedTranslations = localStorage.getItem(`translations_${lang}`);
-    let translationsData;
-    if (cachedTranslations) {
-        translationsData = JSON.parse(cachedTranslations);
-    } else {
-        translationsData = await loadTranslations(lang);
-        localStorage.setItem(`translations_${lang}`, JSON.stringify(translationsData));
-    }
+    const languageSelect = document.getElementById("languageSelect");
 
-    applyRTLStyles(lang);
-    updateTextContent(translationsData);
-}
-
-const updateTextContent = async (translations) => {
-    transactionIdsElements.forEach(id => {
-        const targetElement = document.querySelector(`#${id}`);
-        if (targetElement && translations[id]) {
-            targetElement.innerHTML = translations[id];
+    try {
+        if (!Object.hasOwn(siteLocales, lang)) {
+            throw new Error("Unsupported site language");
         }
-    });
-}
-
-
-const applyRTLStyles = (lang) => {
-    if (lang === 'ar') {
-        document.documentElement.dir = 'rtl';
-        document.body.style.textAlign = 'right';
-    } else {
-        document.documentElement.dir = 'ltr';
-        document.body.style.textAlign = 'left';
+        const translations = await loadTranslations(lang);
+        if (languageSelect.value === lang) {
+            applyTranslations(lang, translations);
+        }
+    } catch (error) {
+        console.error(`Could not load the ${lang} translations:`, error);
+        if (languageSelect.value === lang) {
+            languageSelect.value = document.documentElement.lang;
+        }
     }
-}
+};

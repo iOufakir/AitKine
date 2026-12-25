@@ -1,26 +1,27 @@
 <!DOCTYPE html>
 
-<html class="no-js">
+<html class="no-js" lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>Aît Kine | Morocco</title>
+    <title>Aït Kine | Morocco</title>
     <meta name="author" content="Ilyas Oufakir">
-    <meta name="keywords" content="Aît Kine village, aitkine, Morocco, travel, hidden gem, rural tourism, cultural experiences, hiking trails, local cuisine, traditional architecture, moroccan tea">
-    <meta name="description" content="Discover the hidden wonders of Aît Kine village in Morocco. Immerse yourself in the charm of this picturesque destination nestled amidst breathtaking landscapes. Plan your unforgettable journey today!">
+    <meta name="keywords" content="Aït Kine village, aitkine, Morocco, travel, hidden gem, rural tourism, cultural experiences, hiking trails, local cuisine, traditional architecture, Moroccan tea">
+    <meta name="description" content="Discover the hidden wonders of Aït Kine, a picturesque village in Morocco known for its cultural heritage and mountain scenery.">
     <!-- For SEO -->
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow">
     <meta name="geo.region" content="MA">
-    <meta name="geo.placename" content="Aît Kine">
+    <meta name="geo.placename" content="Aït Kine">
     <meta name="geo.position" content="latitude;longitude">
     <meta name="ICBM" content="latitude, longitude">
-    <meta property="og:title" content="Aît Kine | Morocco">
+    <meta property="og:title" content="Aït Kine | Morocco">
     <meta property="og:description"
-        content="Discover the hidden gem of Aît Kine village in Morocco. Explore its rich culture, breathtaking landscapes, and vibrant community.">
+        content="Discover Aït Kine, a hidden gem in Morocco. Explore its rich culture, breathtaking landscapes, and vibrant community.">
     <meta name="google-site-verification" content="Mp4sy31uglWHJddd406Z3ppxGz3ZDkGFAQko5V6jANw" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preload" as="image" href="images/hero-bg.png" fetchpriority="high">
 
     <!-- CSS
    ================================================== -->
@@ -36,7 +37,6 @@
    ================================================== -->
     <script src="js/translation.js"></script>
     <script src="js/modernizr.js"></script>
-    <script src="js/pace.min.js"></script>
 
     <!-- favicons
 	================================================== -->
@@ -66,27 +66,36 @@
 
         <nav id="header-nav-wrap">
             <ul class="header-main-nav">
-                <li class="current"><a class="smoothscroll" href="#home" title="home">
+                <li class="current"><a class="smoothscroll" href="#home">
                         <span id="header-link-home">Home</span></a></li>
-                <li><a class="smoothscroll" href="#about" title="about"><span id="header-link-about">About</span></a>
+                <li><a class="smoothscroll" href="#about"><span id="header-link-about">About</span></a>
                 </li>
-                <li><a class="smoothscroll" href="#gallery" title="gallery">
+                <li><a class="smoothscroll" href="#gallery">
                         <span id="header-link-gallery">Gallery</span></a></li>
-                <li><a class="smoothscroll" href="#weather" title="weather"><span
-                            id="header-link-weather">weather</span></a></li>
-                <li><a class="smoothscroll" href="#contact" title="contact"><span
+                <li><a class="smoothscroll" href="#weather"><span
+                            id="header-link-weather">Weather</span></a></li>
+                <li><a class="smoothscroll" href="#contact"><span
                             id="header-link-contact">Contact</span></a></li>
             </ul>
 
-            <select id="languageSelect" class="custom-select button button-primary"
-                onchange="changeLanguage(this.value)">
-                <option value="en" selected>English</option>
-                <option value="fr">Français</option>
-                <option value="ar">العربية</option>
-            </select>
+            <span class="language-picker">
+                <select id="languageSelect" aria-label="Language" onchange="changeLanguage(this.value)">
+                    <option value="en" lang="en" selected>English</option>
+                    <option value="fr" lang="fr">Français</option>
+                    <option value="ar" lang="ar">العربية</option>
+                </select>
+                <svg class="language-picker__globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9" />
+                    <ellipse cx="12" cy="12" rx="4" ry="9" />
+                    <path d="M3 12h18" />
+                </svg>
+                <svg class="language-picker__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
+            </span>
         </nav>
 
-        <a class="header-menu-toggle" href="#"><span>Menu</span></a>
+        <a class="header-menu-toggle" href="#"><span id="menu-label">Menu</span></a>
 
     </header> <!-- /header -->
 
@@ -102,23 +111,21 @@
             <div class="row contents">
                 <div class="home-content-left">
 
-                    <h3 id="welcome-text" data-aos="fade-up">Welcome to Aït Kine village</h3>
+                    <h3 id="welcome-text" data-aos="fade-up">Welcome to Aït Kine</h3>
 
                     <h1 id="welcome-text-details" data-aos="fade-up">
-                        Discover Aït Kine
-                        Dotted with Berber tribe villages
-                        In a hidden location in Morocco.
+                        Discover Aït Kine, an Amazigh village tucked away in Morocco.
                     </h1>
 
                     <div class="buttons" data-aos="fade-down">
                         <a id="btn-open-location" href="https://goo.gl/maps/VBXYPNxxksGmvt4a7" rel="noopener"
                             target="_blank" class="button stroke">
                             <span class="icon-map" aria-hidden="true"></span>
-                            Open location
+                            <span id="open-location-label">View on the map</span>
                         </a>
                         <a id="aitkine-video" href="./videos/Ait_kine.mp4" data-lity class="button stroke">
                             <span class="icon-play" aria-hidden="true"></span>
-                            Watch Video
+                            <span id="watch-video-label">Watch the video</span>
                         </a>
                     </div>
 
@@ -126,7 +133,7 @@
 
                 <div class="home-image-right">
                     <!--<img src="images/ait_kine1.png" srcset="images/ait_kine1.png 1x, images/ait_kine1.png 2x"
-                        data-aos="fade-up" alt="Ait kine">-->
+                        data-aos="fade-up" alt="Aït Kine">-->
                 </div>
             </div>
 
@@ -150,7 +157,7 @@
 
         <div class="home-scrolldown">
             <a href="#about" class="scroll-icon smoothscroll">
-                <span id="span-scroll-down">Scroll Down</span>
+                <span id="span-scroll-down">Scroll down</span>
                 <i class="icon-arrow-right" aria-hidden="true"></i>
             </a>
         </div>
@@ -165,24 +172,25 @@
         <div class="row about-intro">
 
             <div class="col-four">
-                <h1 id="about-title" class="intro-header" data-aos="fade-up">About Aît Kine</h1>
+                <h1 id="about-title" class="intro-header" data-aos="fade-up">About Aït Kine</h1>
             </div>
             <div class="col-eight">
                 <p id="about-details-1" class="lead" data-aos="fade-up">
-                    The village of Ait Kine, 45 km from the town of Tata in Morocco, is a regional heritage treasure to
-                    be
-                    discovered. In addition to the splendid fully restored collective granary (early 18th century) and
-                    the seven watchtowers, the village houses a mosque and Dar Imrabtine, a very beautiful traditional
-                    house typical of the southern provinces.
+                    Aït Kine, a village 45 km from the town of Tata in Morocco, is a treasure of the region's heritage.
+                    Alongside its seven watchtowers and fully restored communal granary, which dates to the early
+                    18th century, the village is home to a mosque and Dar Imrabtine, a traditional house typical of
+                    Morocco's southern provinces.
                 </p>
                 <p id="about-details-2" class="lead">
-                    Take a walk in this village to discover the covered passages that connect the small alleys. The
-                    collective granary is still in operation. From the village, the beauty of the mountains is magical.
+                    Walk through the village to discover the covered passages that connect its narrow alleys. The
+                    communal granary is still in use, and the village offers beautiful views of the surrounding mountains.
                 </p>
                 <p id="about-details-3" class="lead">
-                    This village interests comes first for a lot of people, Many of them love this village and they are
-                    always trying to make it an amazing and good place for everyone.
-                    Many thanks to those people, the village now have electricity, water, network...ect
+                    Many people care deeply about Aït Kine and work to make it a welcoming place for everyone. Thanks
+                    to their efforts, the village now has electricity, running water, and telecommunications.
+                </p>
+                <p id="heritage-note" class="lead">
+                    I created this site to remember my roots and that my ancestors came from Aït Kine.
                 </p>
             </div>
 
@@ -190,60 +198,53 @@
 
         <div class="row about-bottom-image">
 
-            <img src="images/logo1.png" srcset="images/logo1.png 600w, 
-                        images/logo1.png 1200w, 
-                        images/logo1.png 2800w" sizes="(max-width: 2800px) 100vw, 2800px" alt="App Screenshots"
-                data-aos="fade-up">
+            <img src="images/logo1.png" width="1536" height="768" alt="Aït Kine"
+                loading="lazy" decoding="async" data-aos="fade-up">
 
         </div> <!-- end about-bottom-image -->
 
         <div class="row about-how">
 
-            <h1 id="into-village-title" class="intro-header" data-aos="fade-up">Aît Kine village</h1>
+            <h1 id="into-village-title" class="intro-header" data-aos="fade-up">The village of Aït Kine</h1>
 
             <div class="about-how-content" data-aos="fade-up">
                 <div class="about-how-steps block-1-2 block-tab-full group">
 
                     <div class="bgrid step" data-item="1">
                         <h3 id="about-country-title">Country</h3>
-                        <p id="about-country-detail-1">MOROCCO - Gem of Moroccan Sahara.</p>
+                        <p id="about-country-detail-1">Morocco, from the mountains to the Sahara.</p>
                         <p id="about-country-detail-2">
-                            Located in northwest Africa; Morocco
-                            is home to famous cities and destinations, including Casablanca, Tangiers, Marrakech,
-                            Sahara Desert...ect. Travelers to Morocco love the country’s unspoiled beaches, majestic
-                            mountains, and picturesque ports of call.
+                            Located in northwestern Africa, Morocco is home to popular destinations such as Casablanca,
+                            Tangier, Marrakech, and the Sahara Desert. Visitors are drawn to its unspoiled beaches,
+                            majestic mountains, and picturesque ports.
                         </p>
                     </div>
 
                     <div class="bgrid step" data-item="2">
-                        <h3 id="origin-title">Berbers</h3>
+                        <h3 id="origin-title">Amazigh people</h3>
                         <p id="origin-details-1">
-                            The inhabitants of Aît Kine village identify as Berbers, and this cultural identity extends
-                            beyond the village to encompass the wider Tata province. The Berbers, known as the
-                            'Amazigh', or 'free people', take pride in their heritage. Renowned for their kindness,
-                            helpfulness, and industriousness, they are integral members of their communities.
+                            The people of Aït Kine share their Amazigh culture with other communities across the
+                            province of Tata. Also known as Berbers, the Amazigh take pride in their heritage. The
+                            name “Amazigh” is often translated as “free people.”
                         </p>
                     </div>
 
                     <div class="bgrid step" data-item="3">
                         <h3 id="village-location-title">Village location</h3>
-                        <p id="village-details-1">From Agadir, head in the direction of Taroudant (Follow P1714 and
-                            P1706), then take R109
-                            towards Igherm. In Igherm, take the road to the left and travel 40 km to reach the Oasis of
-                            Tleta Tagmoute. On leaving the village, turn left to visit Agadir Ait Kine (30.024251,
-                            -8.181927).
+                        <p id="village-details-1">From Agadir, follow the P1714 and P1706 toward Taroudant, then take
+                            the R109 toward Igherm. In Igherm, take the road on the left and continue for 40 km to the
+                            oasis of Tleta Tagmoute. As you leave the village, turn left to reach Agadir Aït Kine
+                            (30.024251, -8.181927).
                         </p>
                     </div>
 
                     <div class="bgrid step" data-item="4">
                         <h3 id="travel-title">Travel</h3>
-                        <p id="travel-description-1">Aît Kine is an amazing place for travelers, as well as people who
-                            are looking for a calm but
-                            also a nice place.
-                            You can always go visit areas outside the village. It's guaranteed that there are a lot of
-                            things to see outside, like <a href="https://goo.gl/maps/7EhU83V4E7JrgvB99" rel="noopener"
-                                target="_blank">Jbel Aklim</a> and <a href="https://goo.gl/maps/6T3pifx8VKESW9oa9"
-                                rel="noopener" target="_blank">Agouliz</a>.
+                        <p id="travel-description-1">Aït Kine is a welcoming destination for travelers looking for a
+                            quiet getaway. Beyond the village, you can explore <a id="jbel-aklim"
+                                href="https://goo.gl/maps/7EhU83V4E7JrgvB99" rel="noopener"
+                                target="_blank">Jbel Aklim</a> and <a id="agouliz"
+                                href="https://goo.gl/maps/6T3pifx8VKESW9oa9" rel="noopener" target="_blank">Agouliz</a>.
                         </p>
                     </div>
 
@@ -258,7 +259,7 @@
     <!-- gallery
     ================================================== -->
     <section id="gallery">
-        <h1 id="gallery-title" class="intro-header" data-aos="fade-up">Aît Kine gallery</h1>
+        <h1 id="gallery-title" class="intro-header" data-aos="fade-up">Aït Kine photo gallery</h1>
 
         <div class="slider-frame">
             <div class="btn prev">
@@ -283,185 +284,185 @@
         <div class="row gallery-content">
             <div class="item h4 v3">
                 <a class="item-image" href="images/gallery/ait_kine1.png">
-                    <img src="images/gallery/ait_kine1.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine1.png" width="1160" height="870" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h4 v2">
                 <a class="item-image" href="images/gallery/ait_kine2.png">
-                    <img src="images/gallery/ait_kine2.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine2.png" width="900" height="600" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h4 v4">
                 <a class="item-image" href="images/gallery/ait_kine3.jpeg">
-                    <img src="images/gallery/ait_kine3.jpeg" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine3.jpeg" width="1226" height="699" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
 
             <div class="item h2 v3">
                 <a class="item-image" href="images/gallery/ait_kine4.jpeg">
-                    <img src="images/gallery/ait_kine4.jpeg" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine4.jpeg" width="400" height="285" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h2 v3">
                 <a class="item-image" href="images/gallery/ait_kine8.jpeg">
-                    <img src="images/gallery/ait_kine8.jpeg" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine8.jpeg" width="400" height="285" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h4 v3">
                 <a class="item-image" href="images/gallery/ait_kine5.jpeg">
-                    <img src="images/gallery/ait_kine5.jpeg" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine5.jpeg" width="400" height="285" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h2 v3">
                 <a class="item-image" href="images/gallery/ait_kine6.jpeg">
-                    <img src="images/gallery/ait_kine6.jpeg" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine6.jpeg" width="400" height="285" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
 
             <div class="item h4 v2">
                 <a class="item-image" href="images/gallery/ait_kine7.jpeg">
-                    <img src="images/gallery/ait_kine7.jpeg" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine7.jpeg" width="400" height="285" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h2 v2">
                 <a class="item-image" href="images/gallery/ait_kine9.png">
-                    <img src="images/gallery/ait_kine9.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine9.png" width="392" height="393" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h2 v3">
                 <a class="item-image" href="images/gallery/ait_kine10.png">
-                    <img src="images/gallery/ait_kine10.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine10.png" width="394" height="495" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h2 v3">
                 <a class="item-image" href="images/gallery/ait_kine12.png">
-                    <img src="images/gallery/ait_kine12.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine12.png" width="391" height="485" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h2 v4">
                 <a class="item-image" href="images/gallery/ait_kine13.png">
-                    <img src="images/gallery/ait_kine13.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine13.png" width="400" height="620" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h4 v3">
                 <a class="item-image" href="images/gallery/ait_kine14.png">
-                    <img src="images/gallery/ait_kine14.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine14.png" width="399" height="499" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
 
             </div>
             <div class="item h4 v3">
                 <a class="item-image" href="images/gallery/ait_kine11.png">
-                    <img src="images/gallery/ait_kine11.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine11.png" width="390" height="494" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
 
             </div>
             <div class="item h2 v3">
                 <a class="item-image" href="images/gallery/ait_kine15.png">
-                    <img src="images/gallery/ait_kine15.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine15.png" width="393" height="392" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
 
             </div>
             <div class="item h2 v2">
                 <a class="item-image" href="images/gallery/ait_kine16.png">
-                    <img src="images/gallery/ait_kine16.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine16.png" width="398" height="281" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
 
             </div>
             <div class="item h4 v2">
                 <a class="item-image" href="images/gallery/ait_kine17.png">
-                    <img src="images/gallery/ait_kine17.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine17.png" width="393" height="394" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
 
             </div>
             <div class="item h3 v4">
                 <a class="item-image" href="images/gallery/ait_kine18.png">
-                    <img src="images/gallery/ait_kine18.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine18.png" width="394" height="558" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
 
             </div>
             <div class="item h3 v3">
                 <a class="item-image" href="images/gallery/ait_kine19.png">
-                    <img src="images/gallery/ait_kine19.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine19.png" width="389" height="595" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
 
             </div>
             <div class="item h2 v3">
                 <a class="item-image" href="images/gallery/ait_kine20.png">
-                    <img src="images/gallery/ait_kine20.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine20.png" width="395" height="586" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
 
             </div>
             <div class="item h2 v2">
                 <a class="item-image" href="images/gallery/ait_kine21.png">
-                    <img src="images/gallery/ait_kine21.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine21.png" width="396" height="384" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
 
             </div>
             <div class="item h2 v3">
                 <a class="item-image" href="images/gallery/ait_kine22.png">
-                    <img src="images/gallery/ait_kine22.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine22.png" width="397" height="399" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
 
             </div>
             <div class="item h3 v2">
                 <a class="item-image" href="images/gallery/ait_kine23.png">
-                    <img src="images/gallery/ait_kine23.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine23.png" width="398" height="278" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h2 v1">
                 <a class="item-image" href="images/gallery/ait_kine24.png">
-                    <img src="images/gallery/ait_kine24.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine24.png" width="388" height="387" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h2 v1">
                 <a class="item-image" href="images/gallery/ait_kine25.png">
-                    <img src="images/gallery/ait_kine25.png" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine25.png" width="390" height="588" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h2 v1">
                 <a class="item-image" href="images/gallery/ait_kine26.jpeg">
-                    <img src="images/gallery/ait_kine26.jpeg" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine26.jpeg" width="4032" height="3024" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
 
             <div class="item h3 v2">
                 <a class="item-image" href="images/gallery/ait_kine27.jpeg">
-                    <img src="images/gallery/ait_kine27.jpeg" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine27.jpeg" width="4032" height="3024" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
 
             <div class="item h2 v1">
                 <a class="item-image" href="images/gallery/ait_kine28.jpeg">
-                    <img src="images/gallery/ait_kine28.jpeg" alt="Ait kine image" />
+                    <img src="images/gallery/ait_kine28.jpeg" width="4032" height="3024" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
             <div class="item h3 v1">
                 <a class="item-image" href="images/gallery/ait_kine29.jpeg">
-                    <img src="images/gallery/ait_kine29.jpeg" alt="Ait kine" />
+                    <img src="images/gallery/ait_kine29.jpeg" width="4032" height="3024" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
 
             <div class="item h3 v2">
                 <a class="item-image" href="images/gallery/aitkine30.jpeg">
-                    <img src="images/gallery/aitkine30.jpeg" alt="Ait kine village" />
+                    <img src="images/gallery/aitkine30.jpeg" width="1280" height="960" alt="Aït Kine village" loading="lazy" decoding="async" />
                 </a>
             </div>
 
             <div class="item h3 v1">
                 <a class="item-image" href="images/gallery/aitkine31.jpeg">
-                    <img src="images/gallery/aitkine31.jpeg" alt="Ait kine village image" />
+                    <img src="images/gallery/aitkine31.jpeg" width="1280" height="960" alt="Aït Kine village" loading="lazy" decoding="async" />
                 </a>
             </div>
 
             <div class="item h4 v3">
                 <a class="item-image" href="images/gallery/aitkine32.jpeg">
-                    <img src="images/gallery/aitkine32.jpeg" alt="Ait kine image" />
+                    <img src="images/gallery/aitkine32.jpeg" width="1280" height="960" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
 
             <div class="item h3 v2">
                 <a class="item-image" href="images/gallery/aitkine33.jpeg">
-                    <img src="images/gallery/aitkine33.jpeg" alt="Ait kine" />
+                    <img src="images/gallery/aitkine33.jpeg" width="1280" height="960" alt="Aït Kine" loading="lazy" decoding="async" />
                 </a>
             </div>
 
@@ -480,38 +481,39 @@
 
         <div class="row owl-wrap">
             <p id="weather-details-1" class="lead" data-aos="fade-up">
-                It’s time to explore the great outdoors.
+                It's time to explore the great outdoors.
             </p>
 
             <div id="weather-slider" data-aos="fade-up">
 
-                <div class="slides owl-carousel">
+                <div class="slides owl-carousel" dir="ltr">
                     <div class="card">
                         <div class="card__info">
-                            <p class="card__info__place">Aît Kine</p>
-                            <p class="card__info__time">06:20 AM</p>
-                            <p id="weather-details-2" class="card__info__date">November 10.2020 | Wednesday</p>
+                            <p class="card__info__place" dir="auto">Aït Kine</p>
+                            <p class="card__info__time" dir="auto"></p>
+                            <p class="card__info__date" dir="auto"></p>
                         </div>
                         <div class="card__weather__block">
                             <div class="card__weather">
-                                <img class="card__weather__icon" alt="Weather icon" />
-                                <p class="card__weather__temp">18°C</p>
+                                <img class="card__weather__icon" alt="" />
+                                <p class="card__weather__temp" dir="auto"></p>
                             </div>
 
-                            <p class="card__weather__description">Clear</p>
+                            <p class="card__weather__description" dir="auto"></p>
+                            <p class="card__weather__status" dir="auto">Loading weather…</p>
                         </div>
                     </div>
 
                     <div class="weather-slider-v1">
-                        <p id="weather-details-3">
+                        <p data-translation="weather-details-3" dir="auto">
                             Sunshine is delicious, rain is refreshing, wind braces us up, snow is exhilarating; there is
                             really no such thing as bad weather, only different kinds of good weather.</p>
 
                         <div class="weather-author">
-                            <img src="images/avatars/john_ruskin.jpeg" alt="John Ruskin image">
+                            <img src="images/avatars/john_ruskin.jpeg" alt="">
                             <div class="author-info">
                                 John Ruskin
-                                <span id="weather-details-4">Philosopher, Painter ...</span>
+                                <span data-translation="weather-details-4" dir="auto">Philosopher and painter</span>
                             </div>
                         </div>
                     </div>
@@ -557,8 +559,7 @@
                     <div class="footer-logo"></div>
 
                     <p id="footer-details-1">
-                        The village of Ait Kine, 45 km from the town of Tata, is a regional heritage treasure to be
-                        discovered in Morocco.
+                        Aït Kine, 45 km from the town of Tata, is a treasure of Morocco's regional heritage.
                     </p>
                     <!-- 
                     <ul class="footer-social-list">
@@ -584,36 +585,32 @@
 
                 <div class="col-six md-1-3 tab-1-2 mob-full copyright-col">
                     <div class="copyright-block">
-                        <span>© Copyright 2024 - Aît Kine | Designed by Ilyas</span>
+                        <span id="footer-copyright">© 2024 Aït Kine | Designed by Ilyas</span>
                     </div>
                 </div>
 
                 <div class="col-three md-1-4 tab-1-2 mob-full footer-site-links">
-                    <h4 id="footer-details-2">Site Links</h4>
+                    <h4 id="footer-details-2">Site links</h4>
 
                     <ul class="list-links">
                         <li><a id="footer-link-home" href="#">Home</a></li>
-                        <li><a id="footer-link-about" href="#about">About Us</a></li>
+                        <li><a id="footer-link-about" href="#about">About</a></li>
                         <li><a id="footer-link-gallery" href="#gallery">Gallery</a></li>
-                        <li><a id="action-watch-video" href="#">Watch video</a></li>
+                        <li><a id="action-watch-video" href="#">Watch the video</a></li>
                     </ul>
                 </div>
             </div>
         </div>
 
         <div id="go-top" class="goTop">
-            <a class="smoothscroll" title="Back to Top" href="#top"><i class="icon-arrow-up"></i></a>
+            <a id="back-to-top" class="smoothscroll" title="Back to top" href="#top"><i class="icon-arrow-up"></i></a>
         </div>
 
     </footer>
 
-    <div id="preloader">
-        <div id="loader"></div>
-    </div>
-
     <!-- Java Script
     ================================================== -->
-    <script src="js/jquery-2.1.3.min.js"></script>
+    <script src="js/jquery-3.8.0.min.js"></script>
     <script src="js/plugins.js"></script>
     <script src="js/touchTouch.min.js"></script>
     <script src="js/main.js"></script>

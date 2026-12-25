@@ -7,7 +7,7 @@ let sliderCount;
 let controlsWidth = 40;
 let scollWidth = 0;
 
-window.onload = init;
+init();
 window.onresize = init;
 
 function init() {

@@ -10,35 +10,12 @@
     scrollDuration: 800, // smoothscroll duration
     mailChimpURL:
       "https://us12.list-manage.com/contact-form/post?u=2b414299b08ad29f9fc976054&form_id=65c5dfa0979d41360789e69d0047b599",
-  },
-    $WIN = $(window);
+  };
 
   // Add the User Agent to the <html>
   // will be used for IE10 detection (Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.2; Trident/6.0))
   var doc = document.documentElement;
   doc.setAttribute("data-useragent", navigator.userAgent);
-
-  /* Preloader
-   * -------------------------------------------------- */
-  var ssPreloader = function () {
-    $WIN.on("load", function () {
-      // force page scroll position to top at page refresh
-
-      if (isCurrentWebsiteHashValid()) {
-        $("html, body").animate(
-          {
-            scrollTop: $(window.location.hash).offset().top + 5,
-          },
-          "normal"
-        );
-      } else {
-        $("html, body").animate({ scrollTop: 0 }, "normal");
-      }
-
-      // will fade out the whole preloader DIV that covers the website.
-      $("#preloader").delay(500).fadeOut("slow");
-    });
-  };
 
   /* Mobile Menu
    * ---------------------------------------------------- */
@@ -79,12 +56,24 @@
   /* Owl Carousel
    * ------------------------------------------------------ */
   var ssOwlCarousel = function () {
-    $(".owl-carousel").owlCarousel({
+    const $carousel = $("#weather-slider .owl-carousel");
+    $carousel.owlCarousel({
       loop: true,
       nav: false,
       autoHeight: true,
       items: 1,
       animateOut: "fadeOut",
+    });
+
+    const $slideViewport = $carousel.find(".owl-stage-outer");
+    const slideObserver = new ResizeObserver(() => {
+      const $activeSlide = $slideViewport.find(".owl-item.active");
+      if ($activeSlide.length) {
+        $slideViewport.height($activeSlide.height());
+      }
+    });
+    $carousel.find(".owl-item:not(.cloned)").each((_, slide) => {
+      slideObserver.observe(slide);
     });
   };
 
@@ -194,16 +183,9 @@
     });
   };
 
-  const isCurrentWebsiteHashValid = () =>
-    window.location.hash &&
-    ["#home", "#about", "#gallery", "#weather", "#contact"].includes(
-      window.location.hash
-    );
-
   /* Initialize
    * ------------------------------------------------------ */
   (function ssInit() {
-    ssPreloader();
     ssMobileMenu();
     ssFitVids();
     ssOwlCarousel();
@@ -212,51 +194,92 @@
     ssAlertBoxes();
     ssAOS();
     ssBackToTop();
+    $("#home").parallax();
 
     // Gallery
     touchTouch(document.body.querySelectorAll(".item-image"));
 
-    // Weather
     const TIMEZONE = "Africa/Casablanca";
-    const weatherIcon = document.querySelector(".active .card__weather__icon");
-    const weatherCityDate = document.querySelector(".active .card__info__date");
-    const weatherCityTime = document.querySelector(".active .card__info__time");
-    let currentDateTime = new Date();
-    const currentDate = currentDateTime.toLocaleDateString("en-US", {
-      timeZone: TIMEZONE,
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-    weatherCityDate.innerHTML = currentDate;
-    setInterval(() => {
-      currentDateTime = new Date();
-      weatherCityTime.innerHTML = currentDateTime.toLocaleTimeString("en-US", {
+    const $weather = $("#weather-slider");
+    let weather;
+    let weatherUnavailable = false;
+    let weatherLabels = {
+      conditions: { Clouds: "Cloudy" },
+      loading: "Loading weather…",
+      unavailable: "Weather data is unavailable.",
+    };
+    let dateFormatter;
+    let timeFormatter;
+    const updateWeatherClock = () => {
+      const now = new Date();
+      $weather.find(".card__info__date").text(dateFormatter.format(now));
+      $weather.find(".card__info__time").text(timeFormatter.format(now));
+    };
+    const updateWeatherLocale = () => {
+      const locale = siteLocales[document.documentElement.lang];
+      dateFormatter = new Intl.DateTimeFormat(locale, {
         timeZone: TIMEZONE,
+        dateStyle: "full",
       });
-    }, 1000);
+      timeFormatter = new Intl.DateTimeFormat(locale, {
+        timeZone: TIMEZONE,
+        timeStyle: "medium",
+      });
+      updateWeatherClock();
+    };
+    const updateWeatherConditions = () => {
+      const $status = $weather.find(".card__weather__status");
+      if (!weather) {
+        $status.text(weatherUnavailable ? weatherLabels.unavailable : weatherLabels.loading);
+        return;
+      }
+      const locale = siteLocales[document.documentElement.lang];
+      const temperature = new Intl.NumberFormat(locale, {
+        style: "unit",
+        unit: "celsius",
+        maximumFractionDigits: 0,
+      }).format(weather.temperature);
+      const condition = Object.hasOwn(weatherLabels.conditions, weather.condition)
+        ? weatherLabels.conditions[weather.condition]
+        : weather.condition;
+      $weather.find(".card__weather__temp").text(temperature);
+      $weather.find(".card__weather__description").text(condition);
+      $status.prop("hidden", true);
+    };
+    document.addEventListener("site-language-change", (event) => {
+      weatherLabels = event.detail;
+      updateWeatherLocale();
+      updateWeatherConditions();
+    });
+    updateWeatherLocale();
+    setInterval(updateWeatherClock, 1000);
 
     fetch(
       "https://api.openweathermap.org/data/2.5/weather?lat=30.0202484&lon=-8.2021836&appid=8daf4c5b477f969fe88a82412b598b68&units=metric",
       { cache: "no-store" }
     )
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Weather request failed (HTTP ${response.status})`);
+        }
+        return response.json();
+      })
       .then((data) => {
-        const weatherTemp = document.querySelector(
-          ".active .card__weather__temp"
-        );
-        weatherTemp.innerHTML = `${Number(data.main.temp).toFixed(0)}° C`;
-
-        const weatherDescription = document.querySelector(
-          ".active .card__weather__description"
-        );
-        weatherDescription.innerHTML = data.weather[0].main;
-
-        weatherIcon.src = `http://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+        const temperature = data.main?.temp;
+        const conditions = data.weather?.[0];
+        if (!Number.isFinite(temperature) || typeof conditions?.main !== "string" ||
+          typeof conditions.icon !== "string" || !/^\d{2}[dn]$/.test(conditions.icon)) {
+          throw new Error("Weather response did not contain valid conditions");
+        }
+        weather = { temperature, condition: conditions.main };
+        $weather.find(".card__weather__icon")
+          .attr("src", `https://openweathermap.org/img/wn/${conditions.icon}@2x.png`);
+        updateWeatherConditions();
       })
       .catch((error) => {
-        console.error("Error:", error);
+        console.error("Could not load the weather:", error);
+        weatherUnavailable = true;
+        updateWeatherConditions();
       });
 
     contactUs();
