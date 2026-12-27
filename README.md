@@ -7,6 +7,13 @@ the English copy, keep the initial text in [`index.html`](index.html) in sync.
 The homepage preloads its hero image and lazy-loads the photo grid. Include the
 image's intrinsic `width` and `height` when adding a gallery photo.
 
+Use `rem` for typography and spacing. `--layout-rem` scales fixed layout
+dimensions with browser font preferences while preserving the site's existing
+responsive sizes. Media queries use `rem` relative to the browser's initial
+font size. Keep the language picker's 44px minimum tap target.
+
+Update the copyright range in the home page and all three translations together.
+
 ## Vendored dependencies
 
 The site loads local scripts directly; there is no package installation or build

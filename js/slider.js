@@ -7,6 +7,9 @@ let sliderCount;
 let controlsWidth = 40;
 let scollWidth = 0;
 
+const MOBILE_SLIDE_BREAKPOINT = "(max-width: 25.875rem)";
+const TABLET_SLIDE_BREAKPOINT = "(max-width: 48rem)";
+
 init();
 window.onresize = init;
 
@@ -22,10 +25,10 @@ function init() {
   //sizes
   let windowWidth = window.innerWidth;
   let frameWidth = window.innerWidth - 80;
-  if (windowWidth >= 0 && windowWidth <= 414) {
+  if (window.matchMedia(MOBILE_SLIDE_BREAKPOINT).matches) {
     showCount = 2;
     controlsWidth = 20;
-  } else if (windowWidth >= 414 && windowWidth <= 768) {
+  } else if (window.matchMedia(TABLET_SLIDE_BREAKPOINT).matches) {
     showCount = 3;
     controlsWidth = 30;
   } else {
